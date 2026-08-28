@@ -1,11 +1,14 @@
 package;
 
+import openfl.display.BitmapData;
 import openfl.display.Bitmap;
 import openfl.display.Shape;
 import openfl.display.Sprite;
 import openfl.text.TextField;
 import openfl.text.TextFormat;
 import openfl.utils.Assets;
+import openfl.geom.Point;
+import openfl.geom.Rectangle;
 
 /**
  * Ponto de partida do teste técnico GGSoft.
@@ -38,16 +41,10 @@ class Main extends Sprite {
 	// Posições das partes
 	static inline var LEG_Y = 570;
 	static inline var BODY_X = 420;
-	static inline var BODY_Y = 300;
-	static inline var ARM_Y = 350;
-	static inline var HEAD_X = 440;
-	static inline var HEAD_Y = 150;
-
-	// Caminhos para as partes
-	static inline var BODY_PATH = "assets/character/Body.png";
-	static inline var HEAD_PATH = "assets/character/Head.png";
-	static inline var ARM_PATH = "assets/character/Arm.png";
-	static inline var LEG_PATH = "assets/character/Leg.png";
+	static inline var BODY_Y = 420;
+	static inline var ARM_Y = 440;
+	static inline var HEAD_X = 420;
+	static inline var HEAD_Y = 210;
 
 	// Controladores de tempo para a animaçao
 	var idleTimer:haxe.Timer;
@@ -60,8 +57,7 @@ class Main extends Sprite {
 	var head:Bitmap;
 	var arm1:Bitmap;
 	var arm2:Bitmap;
-	var leg1:Bitmap;
-	var leg2:Bitmap;
+	var leg:Bitmap;
 
 	public function new() {
 		super();
@@ -75,12 +71,13 @@ class Main extends Sprite {
 
 	function addCharacter():Void {
 
-		/* var bitmapData = Assets.getBitmapData(CHARACTER_PATH);
+		var bitmapData = Assets.getBitmapData(CHARACTER_PATH);
 		if (bitmapData == null) {
 			trace('Aviso: não achei $CHARACTER_PATH — confira o project.xml/assets.');
 			return;
 		}
-		var bitmap = new Bitmap(bitmapData);
+		
+		/* var bitmap = new Bitmap(bitmapData);
 		bitmap.x = 80;
 		bitmap.y = 80;
 		addChild(bitmap); */
@@ -88,35 +85,35 @@ class Main extends Sprite {
 		// Para poder acoplar os membros do personagem, Sprite faz-se necessário.
 		character = new Sprite();
 
-		body = new Bitmap(getBitmap(BODY_PATH).bitmapData);
+		var headData = cutSprite(bitmapData, 127, 67, 247, 240);
+    	var bodyData = cutSprite(bitmapData, 127, 307, 247, 150);
+    	var armData  = cutSprite(bitmapData, 55, 277, 70, 290);
+    	var legData  = cutSprite(bitmapData, 127, 457, 247, 210);
+
+		body = new Bitmap(bodyData);
 		body.x = BODY_X;
 		body.y = BODY_Y;
 		character.addChild(body);
 
-		head = new Bitmap(getBitmap(HEAD_PATH).bitmapData);
+		head = new Bitmap(headData);
 		head.x = HEAD_X;
 		head.y = HEAD_Y;
 		character.addChild(head);
 
-		arm1 = new Bitmap(getBitmap(ARM_PATH).bitmapData); 
+		leg = new Bitmap(legData);
+		leg.x = BODY_X;
+		leg.y = LEG_Y;
+		character.addChild(leg);
+
+		arm1 = new Bitmap(armData); 
 		arm1.x = (BODY_X - arm1.width) + 25; // Ajustar para posicionar o braço corretamente
 		arm1.y = ARM_Y;
 		character.addChild(arm1);
 
-		arm2 = new Bitmap(getBitmap(ARM_PATH).bitmapData);
+		arm2 = new Bitmap(armData);
 		arm2.x = (BODY_X + body.width) - 25; // Ajustar para posicionar o braço corretamente
 		arm2.y = ARM_Y;
 		character.addChild(arm2);
-
-		leg1 = new Bitmap(getBitmap(LEG_PATH).bitmapData);
-		leg1.x = ((BODY_X - leg1.width) + body.width / 2) - 10; // Ajustar para posicionar a perna corretamente
-		leg1.y = LEG_Y;
-		character.addChild(leg1);
-
-		leg2 = new Bitmap(getBitmap(LEG_PATH).bitmapData);
-		leg2.x = (BODY_X + body.width / 2) + 10; // Ajustar para posicionar a perna corretamente
-		leg2.y = LEG_Y;
-		character.addChild(leg2);
 
 		addChild(character);
 
@@ -197,4 +194,13 @@ class Main extends Sprite {
 		}
 		return new Bitmap(bitmapData);
 	}
+	function cutSprite(sourceBD:BitmapData, x:Int, y:Int, width:Int, height:Int):BitmapData {
+
+    var partBD = new BitmapData(width, height, true, 0x00000000);
+    var rect = new Rectangle(x, y, width, height);
+    var destPoint = new Point(0, 0);
+    partBD.copyPixels(sourceBD, rect, destPoint);
+    
+    return partBD;
+}
 }
