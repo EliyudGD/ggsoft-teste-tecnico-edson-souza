@@ -9,21 +9,18 @@ import openfl.text.TextFormat;
 import openfl.utils.Assets;
 import openfl.geom.Point;
 import openfl.geom.Rectangle;
+import spine.SkeletonData;
 
 /**
- * Ponto de partida do teste técnico GGSoft.
- *
- * O que este arquivo faz (e SÓ isso):
- *   1. Carrega e exibe o personagem estático (assets/character/personagem_base.png).
- *   2. Mostra, ao lado, um exemplo bem simples de animação por tempo (um
- *      quadrado que pulsa em loop) — só pra ilustrar o padrão de "tick"
- *      usado neste projeto. NÃO tem relação com o desafio em si.
- *
- * O que este arquivo NÃO faz (e é o que você precisa construir):
- *   - Não recorta o personagem em partes.
- *   - Não monta hierarquia de bones.
- *   - Não anima o personagem.
- * Ver docs/TECNICA_ANIMACAO.md para o enunciado completo do desafio.
+ * Edson Souza - Anotações do desafio técnico:
+ * 
+ * 1. O código exibe um exemplo de animaçao simples usando haxe.Timer
+ * 2. Várias tentativas de implementar Spine foram feitas, mas, além de a importação
+ * 	do spine-hx no arquivo project.xml estar desatualizada (3.8.2), sendo que a engine
+ *  já está na versão 4.0.2, alguns exemplos de código do spine-hx não funcionam mais
+ *  e a documentação para importação de arquivos feitos no Spine nos códigos haxe
+ *  (como importar o TextureAtlas) não está clara o suficiente para implementação
+ *  sem auxílio.
  */
 class Main extends Sprite {
 
@@ -66,8 +63,6 @@ class Main extends Sprite {
 		//addInstructionsLabel();
 		//addSimpleTimingDemo();
 	}
-
-	// --- 1. Personagem estático (o material bruto do desafio) -------------
 
 	function addCharacter():Void {
 
@@ -140,8 +135,6 @@ class Main extends Sprite {
 		addChild(label);
 	}
 
-	// --- 2. Exemplo simples de animação por tempo (não resolve o desafio) -
-
 	function addSimpleTimingDemo():Void {
 		demoSquare = new Shape();
 		demoSquare.graphics.beginFill(0x56a0d6);
@@ -155,9 +148,6 @@ class Main extends Sprite {
 		demoTimer.run = onDemoTick;
 	}
 
-	// Padrão do projeto: haxe.Timer + delta-time real (haxe.Timer.stamp()),
-	// não openfl.events.Event.ENTER_FRAME — mantém a animação estável
-	// independente da taxa de quadros real do navegador/dispositivo.
 	function onDemoTick():Void {
 		var now = haxe.Timer.stamp();
 		if (demoLastTime < 0)
@@ -170,6 +160,7 @@ class Main extends Sprite {
 		demoSquare.scaleX = scale;
 		demoSquare.scaleY = scale;
 	}
+
 	function onIdleTick():Void {
 		var now = haxe.Timer.stamp();
 		if (idleLastTime < 0)
@@ -186,6 +177,7 @@ class Main extends Sprite {
 		body.y = (BODY_Y + 20) - value * 15;
 
 	}
+
 	function getBitmap(path:String):Bitmap {
 		var bitmapData = Assets.getBitmapData(path);
 		if (bitmapData == null) {
@@ -194,6 +186,7 @@ class Main extends Sprite {
 		}
 		return new Bitmap(bitmapData);
 	}
+
 	function cutSprite(sourceBD:BitmapData, x:Int, y:Int, width:Int, height:Int):BitmapData {
 
     var partBD = new BitmapData(width, height, true, 0x00000000);

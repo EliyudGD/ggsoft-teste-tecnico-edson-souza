@@ -6,8 +6,8 @@
 --macro haxe.macro.Compiler.addMetadata("@:autoBuild(lime._internal.macros.AssetsMacro.embedBytes())", "haxe.io.Bytes")
 -cp C:/HaxeToolkit/haxe/lib/lime/8,3,2/src
 -D lime=8.3.2
--cp C:/HaxeToolkit/haxe/lib/spine-hx/3,8,1
--D spine-hx=3.8.1
+-cp C:/HaxeToolkit/haxe/lib/spine-hx/4,0,2
+-D spine-hx=4.0.2
 -cp Source
 -D lime-threads
 -D tools=8.3.2

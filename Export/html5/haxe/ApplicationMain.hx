@@ -35,7 +35,7 @@ class ApplicationMain
 		ManifestResources.init(config);
 		#end
 
-		app.meta["build"] = "1";
+		app.meta["build"] = "2";
 		app.meta["company"] = "GGSoft";
 		app.meta["file"] = "teste_tecnico_animacao";
 		app.meta["name"] = "GGSoft Teste Técnico - Animação";
